@@ -1,0 +1,56 @@
+{
+  "schema": "pc-manifest/1",
+  "problem": "PC-677",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 35,
+      "sha256": "3c546bed4ca4d0eb365773b5f82cc6cb3ba7f96022a513789d90bc3da1d420ce"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 625,
+      "sha256": "6718b03a1a1a34428794d53529e75c7010da27ad31a571204b579878933e07ca"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3920,
+      "sha256": "96f78e95afe75e6035f255d6bdae85daa28a7ff12790480a36e2857acc143654"
+    },
+    {
+      "path": "certificates/pc677_summary.json",
+      "bytes": 2600,
+      "sha256": "6d17627e6c068b7b9075d1c520c154745afe0878dedf84ffcb81e81e1ca29b70"
+    },
+    {
+      "path": "proof.md",
+      "bytes": 13523,
+      "sha256": "235bec23805442467d0df500e9b79ee3e9066779a24dd3f9138443a9708bbdf1"
+    },
+    {
+      "path": "src/build_witness.py",
+      "bytes": 13030,
+      "sha256": "a4449e70ac2c3f1453edd9161221e24e66188ef8a69a119b8e9e589c3074609e"
+    },
+    {
+      "path": "src/certify_pc677.py",
+      "bytes": 22413,
+      "sha256": "9781f6a88d9ec258f2a60e3082371aa0ab5c69a18c3bfe017650bb52ddb21f8a"
+    },
+    {
+      "path": "src/verify_tamper.py",
+      "bytes": 5920,
+      "sha256": "5f21fe8241e4489c79d067842422b682e631a32939c2af16c1024e277a82b5c6"
+    },
+    {
+      "path": "submission/network.json",
+      "bytes": 1031,
+      "sha256": "51f0a667d4253f1de4ab99a12d98c6d5f4c0ba86244380730e451509e27e25d4"
+    },
+    {
+      "path": "trace/events.jsonl",
+      "bytes": 267643,
+      "sha256": "f79dbeb88ef73f70e5075ee9000a59c7212d58a8b11543099a33840d48633a29"
+    }
+  ]
+}
