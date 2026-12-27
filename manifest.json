@@ -14,8 +14,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5954,
-      "sha256": "c04b07b428b98aaceb52c491bbf1f43e63727e28b2014ce88ee6848b2db3ea93"
+      "bytes": 6181,
+      "sha256": "11699b64489db27453d4bf07da02dfe9d1f4ec296ce7cd06ec51d721fe8ad612"
     },
     {
       "path": "certificates/counterexample_5state.json",
@@ -29,13 +29,13 @@
     },
     {
       "path": "log.md",
-      "bytes": 4024,
-      "sha256": "fe5945cc33318254a614713f3e2c675d4321b4a2d5cd7b168a2bdd253d24ef70"
+      "bytes": 5207,
+      "sha256": "373e625156f5b83d90b49b3c36bc7aaf9f22ff05385dec985830a09408b0a709"
     },
     {
       "path": "proof.md",
-      "bytes": 22380,
-      "sha256": "d19da730157e85b3e217688c4dc42bebd136f4d81cb6468c9dfa8ea0f84662b7"
+      "bytes": 23227,
+      "sha256": "14ac1bb6a523f5f4c999808555d7f4d4ec21049388aefc02f82e361f2939a145"
     },
     {
       "path": "src/build_witness.py",

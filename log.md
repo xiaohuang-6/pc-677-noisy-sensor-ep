@@ -20,3 +20,12 @@
 3. **Verification harness and manifest:**
    - Added `verify.sh` (supporting standalone verification and `--tamper`, plus optional `PC677_CHECKER` official-checker checks) and rebuilt `manifest.json` covering all tracked files except `manifest.json`.
    - `trace/events.jsonl` was intentionally left unmodified as the historical session record.
+
+## Revision 2 (addressing `needs-changes`, comment `8109700678`)
+
+`submission/network.json`, `trace/events.jsonl`, `certificates/pc677_summary.json`, and `certificates/counterexample_5state.json` are **unchanged and byte-identical** to commit `452caaa2f00aa74a3ac6d332b180b94cc727cbea` (`submission/network.json` and `trace/events.jsonl` remain byte-identical to initial commit `e61ebc6b6c307919aacb4934d748b5b3c2983964`).
+
+1. **Removed minimizer-attainment claim in Theorem 1 part 3:**
+   - Updated Theorem 1 part 3 (statement and proof) and Section 7 in `proof.md`, `README.md`, and Result 2 in the live `#9883` issue body to state only that the **infimum** over the `QL = L Q_ref`, `pi L = pi_ref`, `n <= 12` class **equals the infimum** over the merged realizations with `n_0 = n_1 = m <= 6` and one-to-one cross-label edges `0_i <-> 1_i`.
+   - Explicitly noted that existence/attainment of a minimizer across minimizing sequences with diverging intra-label rates, vanishing state masses, colliding levels, or disconnecting limit chains is **not** proved here.
+2. **Manifest rebuilt:** Updated `manifest.json` SHA-256 hashes and byte sizes for the modified documentation files.
