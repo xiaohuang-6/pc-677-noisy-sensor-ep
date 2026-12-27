@@ -1,0 +1,116 @@
+{
+  "purpose": "Counterexample showing exact record equivalence does NOT imply QL = L Q_ref, pairing, r = s, or x <= 3(7+sqrt(5))/22",
+  "parameters": {
+    "u": "99/100",
+    "v": "1/100",
+    "alpha": "201/500"
+  },
+  "network": {
+    "labels": [
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    "rates": [
+      [
+        0,
+        0,
+        "99/67",
+        0,
+        "3/134"
+      ],
+      [
+        0,
+        0,
+        "3/299",
+        0,
+        "891/598"
+      ],
+      [
+        "67/100",
+        "299/300",
+        0,
+        "5/6",
+        0
+      ],
+      [
+        0,
+        0,
+        "9/10",
+        0,
+        "3/5"
+      ],
+      [
+        "67/200",
+        "299/600",
+        0,
+        "5/3",
+        0
+      ]
+    ]
+  },
+  "stationary_pi": [
+    "201/1600",
+    "299/1600",
+    "3/16",
+    "5/16",
+    "3/16"
+  ],
+  "max_denominator": 600,
+  "max_rate_f64": 1.6666666666666667,
+  "forward_lumpable_onto_Qref": true,
+  "reference_reversal_same_record": true,
+  "reference_reversal_krylov_dim": 4,
+  "forward_same_record": true,
+  "forward_krylov_dim": 4,
+  "reversed_same_record": true,
+  "reversed_krylov_dim": 5,
+  "piL_eq_piref": true,
+  "QL_eq_LQref": false,
+  "max_abs_QL_minus_LQref_exact": "98/67",
+  "signed_QL_minus_LQref_max_entry_exact": "-98/67",
+  "max_abs_QL_minus_LQref_entry": [
+    0,
+    1
+  ],
+  "max_abs_QL_minus_LQref_f64": 1.462686567164179,
+  "state_order": [
+    "0'",
+    "0''",
+    "0b",
+    "1a",
+    "1b"
+  ],
+  "x_coords_exact": [
+    "99/67",
+    "3/299",
+    "2/3"
+  ],
+  "x_coords_f64": [
+    1.477611940299,
+    0.010033444816,
+    0.666666666667
+  ],
+  "y_coords_exact": [
+    "3/5",
+    "2/3"
+  ],
+  "y_coords_f64": [
+    0.6,
+    0.666666666667
+  ],
+  "distinct_x_count": 3,
+  "distinct_y_count": 2,
+  "state_0_prime_cross_target_index": 4,
+  "state_0_prime_cross_target_name": "1b",
+  "state_0_prime_cross_target_y": "2/3",
+  "f_of_x0_prime": "-32",
+  "theorem1_upper_bound_f64": 1.2594638151136077,
+  "x0_prime_minus_upper_bound_f64": 0.2181481251848998,
+  "entropy_rev_arb_36d": "1.40045743545000195492765765192412570",
+  "entropy_fwd_arb_36d": "1.40045743545000195492765765192412570",
+  "entropy_ref_arb_36d": "0.274653072167027422848811309230631426",
+  "exceeds_reference_entropy": true
+}

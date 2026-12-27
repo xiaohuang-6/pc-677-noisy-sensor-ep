@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
-"""Independent exact-rational + Arb certification of PC-677 witness and optimality.
+"""Exact-rational + Arb certification of the refined #6125 PC-677 witness.
 
 Validates:
 1. File format and bounds of submission/network.json.
-2. Exact rational stationary distribution pi, exact rational intertwining QT = TR,
-   pi*T = pi_ref, T >= 0, T*1 = 1, and exact Krylov observable-algebra equivalence.
+2. Exact rational stationary distribution pi, exact rational intertwining QT = TR
+   (explicit hypothesis of Theorem 1), pi*T = pi_ref, T >= 0, T*1 = 1, and exact
+   Krylov observable-algebra equivalence.
 3. Exact rational dwell-time mean (8/7) and adjacent dwell-time covariance (12/5929).
 4. Certified enclosure of sigma(Q) via BOTH 100-digit python-flint Arb ball
-   arithmetic AND exact rational atanh remainder bounds, with rigorous comparison
-   against ln(5/3)/8 and prior accepted issue #6125.
+   arithmetic AND exact comparison against ln(5/3)/8 and accepted issue #6125
+   (of which submission/network.json is a rounding-level refinement).
 5. Exact 80-digit KKT Fenchel-dual certificate excluding all 10 missing chords of
-   K_6 in each label block, plus full 14x14 non-Z2 Hessian positive-definiteness.
-6. Exact Pairing & Range-Bounds Theorem verification on the submitted witness.
+   K_6 in each label block (at the fixed optimal coordinates x within the
+   f-paired 12-state / QL = L Q_ref class, NOT over all general realizations),
+   plus full 14x14 non-Z2 Hessian positive-definiteness within that same
+   f-paired 12-state path family.
+6. Explicit QL = L Q_ref hypothesis verification and Theorem 1 range-bound
+   check on the submitted witness (see src/verify_counterexample.py for a
+   5-state record-equivalent chain violating QL = L Q_ref and the range bound).
 """
 
 from fractions import Fraction
@@ -316,9 +322,10 @@ def check_intertwining_and_dwells(labels, rates, Q, pi):
 
 
 def certify_local_optimality_kkt_and_hessian():
-    """Independently compute the exact 80-digit m=6 f-paired optimum, verify:
-    - KKT Fenchel dual margin < 0 on all 10 missing chords of K_6,
-    - Full 14x14 non-Z2 Hessian is strictly positive definite.
+    """Compute the exact 80-digit m=6 f-paired Z2-symmetric path optimum
+    (within the QL = L Q_ref class, NOT over all general realizations) and verify:
+    - KKT Fenchel dual margin < 0 on all 10 missing chords of K_6 (fixed x),
+    - Full 14x14 non-Z2 Hessian is strictly positive definite (f-paired path).
     """
     def m_finv(x):
         return 3 * (1 - x) / (3 - 2 * x)
@@ -500,6 +507,7 @@ def certify_local_optimality_kkt_and_hessian():
         "non_z2_hessian14_min_eig": evals[0],
         "non_z2_hessian14_max_eig": evals[-1],
         "non_z2_hessian14_all_positive": True,
+        "scope": "Applies within the QL = L Q_ref, f-paired 12-state (m = 6) class (fixed optimal x for KKT on K_6 U K_6; f-paired path family for 14x14 Hessian), NOT to all general record-equivalent realizations.",
     }
 
 
@@ -553,6 +561,8 @@ def main():
         "improvement_over_6125_arb": (prior_arb - ep_arb).str(12, radius=False),
         "improvement_over_6125_f64": PRIOR_6125_SCORE - hi_f,
         "ulps_below_6125": int(round((PRIOR_6125_SCORE - hi_f) / (math.nextafter(hi_f, math.inf) - hi_f))),
+        "provenance": "Rounding-level refinement of the 12-state Z2-symmetric f-paired path network in accepted issue #6125 (TianyuCodings): identical labels and 32-edge support, max |dx| = 1.16e-6, max rel |dQ_ij| = 5.19e-5, gain 1.254e-15 (91 IEEE-754 ULPs).",
+        "theorem1_explicit_hypothesis": "QL = L Q_ref and pi L = pi_ref for L = [1, h, Q h, h*(Q h)] V_ref^-1 (NOT implied by exact record equivalence alone; see certificates/counterexample_5state.json).",
         "range_theorem_bounds": [x_lo_bound, x_hi_bound],
         "intertwining_and_dwells": inter,
         "local_optimality": local_opt,

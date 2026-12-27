@@ -34,6 +34,8 @@
   "improvement_over_6125_arb": "1.25407558751e-15",
   "improvement_over_6125_f64": 1.2628786905111156e-15,
   "ulps_below_6125": 91,
+  "provenance": "Rounding-level refinement of the 12-state Z2-symmetric f-paired path network in accepted issue #6125 (TianyuCodings): identical labels and 32-edge support, max |dx| = 1.16e-6, max rel |dQ_ij| = 5.19e-5, gain 1.254e-15 (91 IEEE-754 ULPs).",
+  "theorem1_explicit_hypothesis": "QL = L Q_ref and pi L = pi_ref for L = [1, h, Q h, h*(Q h)] V_ref^-1 (NOT implied by exact record equivalence alone; see certificates/counterexample_5state.json).",
   "range_theorem_bounds": [
     -1.618033988749895,
     1.2594638151136077
@@ -84,6 +86,7 @@
     "non_z2_grad14_inf": 5.4829108938367804e-24,
     "non_z2_hessian14_min_eig": 5.922431778861008e-05,
     "non_z2_hessian14_max_eig": 6486.951676202626,
-    "non_z2_hessian14_all_positive": true
+    "non_z2_hessian14_all_positive": true,
+    "scope": "Applies within the QL = L Q_ref, f-paired 12-state (m = 6) class (fixed optimal x for KKT on K_6 U K_6; f-paired path family for 14x14 Hessian), NOT to all general record-equivalent realizations."
   }
 }

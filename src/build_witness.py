@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Independently construct the exact float64-optimal 12-state PC-677 witness.
+"""Rounding-level refinement of the 12-state PC-677 network from issue #6125.
 
-Pipeline (purely deterministic, zero hard-coded optimized coordinates):
-1. Solve the 7-variable exact f-paired Z2-symmetric path optimum in 80-digit
-   mpmath via damped Newton starting from u0 = (0.76, 0.71, 0.66) and uniform
-   interior guess p0 = (0.18, 0.04, 0.03, 0.03).
+Builds directly on accepted Physics Commons submission #6125 (TianyuCodings),
+which discovered this 12-state Z2-symmetric f-paired path topology and
+coordinates. The pipeline refines #6125's basin to tighten rational rounding:
+1. Initialize 80-digit damped Newton at 3-decimal rounded coordinates matching
+   #6125's basin (u0 = (0.763, 0.716, 0.663), p0 = (0.181, 0.041, 0.028, 0.028))
+   to locate the local 7-variable f-paired Z2-symmetric path optimum.
 2. Enumerate continued-fraction convergents/semiconvergents of the optimal
    cross-label rates (a0, a1, a2) with denominators <= 30,000 and error < 1e-8.
 3. For each triple (a0, a1, a2), re-solve the exact optimal interior rates via
@@ -12,7 +14,8 @@ Pipeline (purely deterministic, zero hard-coded optimized coordinates):
    for each interior row (Q[i,i-1], Q[i,i+1]) sharing a common denominator
    S <= 10^12 using 1D continued-fraction approximation.
 4. Select the valid rational realization minimizing the certified upper bound
-   on sigma(Q) and write submission/network.json deterministically.
+   on sigma(Q) and write submission/network.json deterministically (gain of
+   ~1.254e-15 / 91 IEEE-754 ULPs over #6125, identical 32-edge support).
 """
 
 from fractions import Fraction
